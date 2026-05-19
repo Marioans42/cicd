@@ -133,6 +133,18 @@ resource "aws_iam_policy" "codepipeline_policy" {
       {
         Effect = "Allow"
         Action = [
+          "ecs:DescribeServices",
+          "ecs:UpdateService",
+          "ecs:DescribeTaskDefinition",
+          "ecs:RegisterTaskDefinition",
+          "ecs:DescribeTasks",
+          "ecs:ListTasks"
+        ]
+         Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
           "codebuild:BatchGetBuilds",
           "codebuild:StartBuild"
         ]
@@ -144,7 +156,9 @@ resource "aws_iam_policy" "codepipeline_policy" {
           "iam:PassRole"
         ]
         Resource = [
-          aws_iam_role.codebuild_role.arn
+          aws_iam_role.codebuild_role.arn,
+          aws_iam_role.ecs_execution.arn ,
+          aws_iam_role.task.arn
         ]
       },
       {
