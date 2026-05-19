@@ -5,7 +5,8 @@ phases:
       - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $ECR_REPO_URI
   build:
     commands:
-      - docker build -t $ECR_REPO_URI:latest .
+      - cd backend && mvn package -DskipTests && cd ..
+      - docker build -t $ECR_REPO_URI:latest backend/.
   post_build:
     commands:
       - docker push $ECR_REPO_URI:latest
